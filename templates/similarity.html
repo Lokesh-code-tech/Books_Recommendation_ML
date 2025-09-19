@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Similar Books</title>
+    <style>
+
+        /* html, body {
+        height: 100vh;      /* make body take full viewport height */
+     /*   margin: 0;         /* remove default margin */
+    /*    }    */
+        .container {
+            display: flex;
+            justify-content: flex-start;
+            flex-direction: column;
+            align-items: start;
+            height: 100%;
+            background-color:#1E293B;
+        }
+        .heading {
+            display: flex;
+            flex-direction: row;
+            width:90%;
+            justify-content: space-between;
+            box-sizing: border-box; 
+            text-align: center;
+            align-items: center; 
+            margin: 20px;
+            padding: 0 20px;
+            color: #E0E0E0;
+            font-size: larger;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;   
+            color: white;
+           
+        }
+
+        .nav-links a {
+            color: white;             
+            text-decoration: none;    
+        }
+
+        .nav-links a:hover {
+            color: #93c5fd;         
+        }
+
+        .input {
+            margin: 10px;
+            width: 90%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .input form {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .input input[type="text"] {
+            width: 600px;             /* custom width */
+            height: 40px;             /* custom height */
+            padding: 5px 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        .input input[type="submit"] {
+            height: 40px;
+            padding: 0 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            background: #3B82F6;
+            color: white;
+            cursor: pointer;
+        }
+
+        .books {
+            display: flex;
+            flex-wrap:wrap;
+            flex-direction: column;
+            justify-content: start;
+            gap: 20px;
+            padding: 20px;
+            margin:10px; 
+            width: auto;
+              }
+
+        .book {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            color: thistle;
+
+        }
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heading">
+            <h1>Recommend Similar Books</h1>
+            <nav class="nav-links">
+                <a href="/popular">Popular Books</a>
+                <a href="/">Home</a>
+            </nav>
+        </div>
+
+        <div class="input">
+            <form action="" method="POST">
+                <input type="text" placeholder="Enter Book Name" size="50" name="book_name">
+                <input type="submit" value="Search">
+            </form>
+        </div>
+
+        <div class="books">
+            {% if data %}
+                {% if data=='Not Found' %}
+                    <h2 style="color: aliceblue;">This book don't exist in our recommendation system.</h2>
+                {% else %}
+                    {% for i in range(data['Book-Title']|length) %}
+                        <div class="book">
+
+                            <div class="image">
+                                <img src="{{data['Image-URL-M'][i]}}" alt="No Immage">
+                            </div>
+
+                            <div class="details">
+                                <h2>{{data['Book-Title'][i]}}</h4>
+                                <h5>By: {{data['Book-Author'][i]}}</h5>
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+                {% endif %}
+            {% endif %}    
+
+
+        </div>
+
+
+    </div>
+</body>
+</html>

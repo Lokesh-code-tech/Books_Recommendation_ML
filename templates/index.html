@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Recommender System</title>
+    <style>
+        .container {
+            display: flex;
+            justify-content: flex-start;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            background-color:#1E293B;
+        }
+        .heading{
+            text-align: center;
+            margin: 20px;
+            color: #E0E0E0;
+            font-size: larger;
+        }
+
+        .navigation a{
+
+            color: #60A5FA;
+            font-size: x-large;
+            text-decoration: none;
+
+        }
+
+        .custom-list {
+            list-style-type: square; /* circle, square, disc, none */
+            color: white; /* bullet color inherits text color */
+            
+        }
+
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+
+        <div class="heading">
+            <h1>Book Recommender System</h1>
+        </div>
+        
+        <div class="navigation">
+            <nav>
+                <ul class="custom-list">
+                    <li><a href="/popular">Popular Books</a></li>
+                    <br/>
+                    <li><a href="/similarity">Similar Books</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    
+</body>
+</html>
